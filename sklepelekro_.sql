@@ -127,11 +127,7 @@ WHERE cena_netto > 1000
 ORDER BY rata_miesieczna DESC;
 
 zad 24
-SELECT imie, nazwisko, pensja,
-pensja * 12 AS pensja_roczna,
-ROUND(pensja * 1.07) AS pensja_po_podwyzce,
-MOD(pensja, 1000) AS reszta
-FROM pracownicy;
+
 
 zad 25
 SELECT nazwa,
