@@ -130,11 +130,6 @@ zad 24
 
 
 zad 25
-SELECT nazwa,
-ROUND(SQRT(cena_netto), 2) AS pierwiastek,
-POWER(cena_netto, 2) AS cena_do_kwadratu
-FROM produkty
-WHERE id_kategorii = 15;
 
 zad 26
 
