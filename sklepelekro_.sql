@@ -1,130 +1,71 @@
 zad 1
-SELECT nazwa, cena_netto
-from produkty
-WHERE aktywny = 1
-AND cena_netto > 1000
-GROUP BY id_produktu ORDER BY cena_netto DESC;
+SELECT nazwa, cena_netto FROM produkty WHERE aktywny = 1 AND cena_netto > 1000 GROUP BY id_produktu ORDER BY cena_netto DESC;
 
 zad 2
-SELECT nazwa, marka, cena_netto
-FROM produkty
-GROUP BY id_produktu ORDER BY cena_netto DESC LIMIT 10;
+SELECT nazwa, marka, cena_netto FROM produkty GROUP BY id_produktu ORDER BY cena_netto DESC LIMIT 10;
 
 zad 3
-SELECT imie, nazwisko, miasto, data_urodzenia
-FROM klienci
-WHERE miasto = "Lublin" OR miasto = "Kraków" AND data_urodzenia > "1990-01-01"
-ORDER BY nazwisko ASC , imie ASC;
+SELECT imie, nazwisko, miasto, data_urodzenia FROM klienci WHERE miasto = "Lublin" OR miasto = "Kraków" AND data_urodzenia > "1990-01-01" ORDER BY nazwisko ASC , imie ASC;
 
 zad 4
-SELECT imie, nazwisko, miasto, email
-FROM klienci
-WHERE telefon IS NULL ORDER BY miasto ASC, nazwisko ASC;
+SELECT imie, nazwisko, miasto, email FROM klienci WHERE telefon IS NULL ORDER BY miasto ASC, nazwisko ASC;
 
 zad 5
-SELECT marka
-FROM produkty
-WHERE marka = "Sony" OR marka = "JBL" OR marka = "Bose" AND cena_netto
-BETWEEN 299 AND 1501 ORDER BY marka ASC, cena_netto DESC;
+SELECT marka FROM produkty WHERE marka = "Sony" OR marka = "JBL" OR marka = "Bose" AND cena_netto BETWEEN 299 AND 1501 ORDER BY marka ASC, cena_netto DESC;
 
 zad 6
-SELECT id_zamowienia, data_zamowienia, metoda_platnosci
-FROM zamowienia
-WHERE status = "Anulowane" AND data_zamowienia > "2025-01-01" ORDER BY data_zamowienia DESC;
+SELECT id_zamowienia, data_zamowienia, metoda_platnosci FROM zamowienia WHERE status = "Anulowane" AND data_zamowienia > "2025-01-01" ORDER BY data_zamowienia DESC;
 
 zad 7
 SELECT DISTINCT miasto FROM klienci ORDER BY miasto ASC;
 
 zad 8
-SELECT kod_produktu, nazwa, data_dodania
-FROM produkty
-WHERE stan_magazynowy = 0 AND aktywny = 1;
+SELECT kod_produktu, nazwa, data_dodania FROM produkty WHERE stan_magazynowy = 0 AND aktywny = 1;
 
 zad 9
-SELECT imie, UPPER(NAZWISKO)
-FROM klienci ORDER BY id_klienta ASC LIMIT 20;
+SELECT imie, UPPER(NAZWISKO) FROM klienci ORDER BY id_klienta ASC LIMIT 20;
 
 zad 10
-SELECT nazwa
-FROM produkty
-WHERE CHAR_LENGTH(nazwa) > 25;
+SELECT nazwa FROM produkty WHERE CHAR_LENGTH(nazwa) > 25;
 
 zad 11
-SELECT imie,nazwisko,LOWER(CONCAT(LEFT(imie, 1), nazwisko)) AS login
-FROM klienci
-ORDER BY id_klienta ASC LIMIT 15;
+SELECT imie,nazwisko,LOWER(CONCAT(LEFT(imie, 1), nazwisko)) AS login FROM klienci ORDER BY id_klienta ASC LIMIT 15;
 
 zad 12
-SELECT id_klienta, SUBSTRING_INDEX(email, "@", -1) as email , COUNT(*)
-FROM klienci GROUP by SUBSTRING_INDEX(email, "@", -1);
+SELECT id_klienta, SUBSTRING_INDEX(email, "@", -1) as email , COUNT(*) FROM klienci  GROUP by SUBSTRING_INDEX(email, "@", -1);
 
 zad 13
-SELECT id_produktu, kod_produktu , SUBSTRING_INDEX(kod_produktu, "-", 1)FROM produkty;
+SELECT id_produktu, kod_produktu , SUBSTRING_INDEX(kod_produktu, "-", 1) FROM produkty;
 
 zad 14
-SELECT id_produktu, nazwa,
-REPLACE(LOWER(nazwa), ' ', '-') AS slug
-FROM produkty
-ORDER BY id_produktu
-LIMIT 10;
+SELECT id_produktu, nazwa, REPLACE(LOWER(nazwa), ' ', '-') AS slug FROM produkty ORDER BY id_produktu LIMIT 10;
 
 zad 15
-SELECT id_zamowienia, data_zamowienia, uwagi
-FROM zamowienia
-WHERE uwagi LIKE '%faktur%';
+SELECT id_zamowienia, data_zamowienia, uwagi FROM zamowienia WHERE uwagi LIKE '%faktur%';
 
 zad 16
-SELECT LPAD(id_klienta, 6, '0') AS numer_klienta,
-imie, nazwisko
-FROM klienci
-WHERE id_klienta BETWEEN 1 AND 12;
+SELECT LPAD(id_klienta, 6, '0') AS numer_klienta, imie, nazwisko FROM klienci WHERE id_klienta BETWEEN 1 AND 12;
 
 zad 17
-SELECT id_klienta,
-CONCAT(UPPER(LEFT(imie, 1)), '.', UPPER(LEFT(nazwisko, 1)), '.') AS inicjaly,
-UPPER(LEFT(miasto, 3)) AS miasto
-FROM klienci
-WHERE id_klienta BETWEEN 1 AND 10;
+SELECT id_klienta, CONCAT(UPPER(LEFT(imie, 1)), '.', UPPER(LEFT(nazwisko, 1)), '.') AS inicjaly, UPPER(LEFT(miasto, 3)) AS miasto FROM klienci WHERE id_klienta BETWEEN 1 AND 10;
 
 zad 18
-SELECT imie, nazwisko,
-CONCAT_WS(', ', kod_pocztowy, miasto) AS adres
-FROM klienci
-WHERE nazwisko LIKE '%ska'
-AND miasto = 'Warszawa';
+SELECT imie, nazwisko, CONCAT_WS(', ', kod_pocztowy, miasto) AS adres FROM klienci WHERE nazwisko LIKE '%ska' AND miasto = 'Warszawa';
 
 zad 19
-SELECT nazwa, cena_netto,
-ROUND(cena_netto * 1.23, 2) AS cena_brutto,
-ROUND(cena_netto * 0.23, 2) AS VAT
-FROM produkty
-ORDER BY cena_netto
-LIMIT 15;
+SELECT nazwa, cena_netto, ROUND(cena_netto * 1.23, 2) AS cena_brutto, ROUND(cena_netto * 0.23, 2) AS VAT FROM produkty ORDER BY cena_netto LIMIT 15;
 
 zad 20
-SELECT nazwa,
-CEIL(cena_netto * 1.23) AS cena_brutto_ceil,
-FLOOR(cena_netto * 1.23) AS cena_brutto_floor
-FROM produkty
-ORDER BY cena_netto DESC
-LIMIT 15;
+SELECT nazwa, CEIL(cena_netto * 1.23) AS cena_brutto_ceil, FLOOR(cena_netto * 1.23) AS cena_brutto_floor FROM produkty ORDER BY cena_netto DESC LIMIT 15;
 
 zad 21
-SELECT id_pozycji, id_zamowienia, ilosc,
-cena_jednostkowa, rabat_proc,
-ROUND(ilosc * cena_jednostkowa * (1 - rabat_proc / 100), 2) AS wartosc_po_rabacie
-FROM pozycje_zamowien
-WHERE id_zamowienia = 100;
+SELECT id_pozycji, id_zamowienia, ilosc, cena_jednostkowa, rabat_proc, ROUND(ilosc * cena_jednostkowa * (1 - rabat_proc / 100), 2) AS wartosc_po_rabacie FROM pozycje_zamowien WHERE id_zamowienia = 100;
 
 zad 22
 
 
 zad 23
-SELECT nazwa,
-ROUND(cena_netto * 1.23 / 12, 2) AS rata_miesieczna
-FROM produkty
-WHERE cena_netto > 1000
-ORDER BY rata_miesieczna DESC;
+SELECT nazwa, ROUND(cena_netto * 1.23 / 12, 2) AS rata_miesieczna FROM produkty WHERE cena_netto > 1000 ORDER BY rata_miesieczna DESC;
 
 zad 24
 
@@ -134,184 +75,86 @@ zad 25
 zad 26
 
 zad 27
-SELECT YEAR(data_zamowienia) AS rok,
-COUNT(*) AS liczba_zamowien
-FROM zamowienia
-GROUP BY YEAR(data_zamowienia)
-ORDER BY rok;
+SELECT YEAR(data_zamowienia) AS rok, COUNT(*) AS liczba_zamowien FROM zamowienia GROUP BY YEAR(data_zamowienia) ORDER BY rok;
 
 zad 28
-SELECT imie, nazwisko, data_urodzenia,
-TIMESTAMPDIFF(YEAR, data_urodzenia, '2026-11-23') AS wiek
-FROM klienci
-WHERE TIMESTAMPDIFF(YEAR, data_urodzenia, '2026-11-23') > 65
-ORDER BY wiek DESC;
+SELECT imie, nazwisko, data_urodzenia, TIMESTAMPDIFF(YEAR, data_urodzenia, '2026-11-23') AS wiek FROM klienci WHERE TIMESTAMPDIFF(YEAR, data_urodzenia, '2026-11-23') > 65 ORDER BY wiek DESC;
 
 zad 29
-SELECT metoda_platnosci,
-ROUND(AVG(DATEDIFF(data_wysylki, data_zamowienia)), 2) AS sredni_czas_wysylki
-FROM zamowienia
-WHERE data_wysylki IS NOT NULL
-GROUP BY metoda_platnosci;
+SELECT metoda_platnosci, ROUND(AVG(DATEDIFF(data_wysylki, data_zamowienia)), 2) AS sredni_czas_wysylki FROM zamowienia WHERE data_wysylki IS NOT NULL GROUP BY metoda_platnosci;
 
 zad 30
 
 zad 31
 
 zad 32
-SELECT COUNT(*) AS liczba_zamowien
-FROM zamowienia
-WHERE WEEKDAY(data_zamowienia) IN (5, 6)
-AND TIME(data_zamowienia) > '20:00:00';
+SELECT COUNT(*) AS liczba_zamowien FROM zamowienia WHERE WEEKDAY(data_zamowienia) IN (5, 6) AND TIME(data_zamowienia) > '20:00:00';
 
 zad 33
 zad 34
 
 zad 35
-SELECT id_klienta, imie, nazwisko, data_rejestracji
-FROM klienci
-WHERE DAY(data_rejestracji) = DAY(LAST_DAY(data_rejestracji));
+SELECT id_klienta, imie, nazwisko, data_rejestracji FROM klienci WHERE DAY(data_rejestracji) = DAY(LAST_DAY(data_rejestracji));
 
 zad 36
-SELECT id_zamowienia, status, data_zamowienia,
-TIMESTAMPDIFF(HOUR, data_zamowienia, '2026-11-23 12:00:00') AS godziny_oczekiwania
-FROM zamowienia
-WHERE status IN ('nowe', 'oplacone')
-AND data_zamowienia < '2026-11-22 12:00:00'
+SELECT id_zamowienia, status, data_zamowienia, TIMESTAMPDIFF(HOUR, data_zamowienia, '2026-11-23 12:00:00') AS godziny_oczekiwania FROM zamowienia WHERE status IN ('nowe', 'oplacone') AND data_zamowienia < '2026-11-22 12:00:00'
 ORDER BY godziny_oczekiwania DESC;
 
 zad 37
 
 
 zad 38
-SELECT imie, nazwisko,
-DAY(data_urodzenia) AS dzien_urodzin,
-YEAR(data_urodzenia) AS rok_urodzenia
-FROM klienci
-WHERE MONTH(data_urodzenia) = 11
-ORDER BY dzien_urodzin;
+SELECT imie, nazwisko, DAY(data_urodzenia) AS dzien_urodzin, YEAR(data_urodzenia) AS rok_urodzenia FROM klienci WHERE MONTH(data_urodzenia) = 11 ORDER BY dzien_urodzin;
 
 zad 39
-SELECT MONTH(data_zamowienia) AS miesiac,
-COUNT(*) AS liczba_zamowien
-FROM zamowienia
-WHERE data_zamowienia >= '2025-01-01'
-AND data_zamowienia < '2026-01-01'
-GROUP BY MONTH(data_zamowienia)
-ORDER BY miesiac;
+SELECT MONTH(data_zamowienia) AS miesiac, COUNT(*) AS liczba_zamowien FROM zamowienia WHERE data_zamowienia >= '2025-01-01' AND data_zamowienia < '2026-01-01' GROUP BY MONTH(data_zamowienia) ORDER BY miesiac;
 
 zad 40
-SELECT COUNT(*) AS liczba_produktow,
-MIN(cena_netto) AS najnizsza_cena,
-MAX(cena_netto) AS najwyzsza_cena,
-ROUND(AVG(cena_netto), 2) AS srednia_cena,
-SUM(stan_magazynowy) AS laczny_stan_magazynowy
-FROM produkty;
+SELECT COUNT(*) AS liczba_produktow, MIN(cena_netto) AS najnizsza_cena, MAX(cena_netto) AS najwyzsza_cena, ROUND(AVG(cena_netto), 2) AS srednia_cena, SUM(stan_magazynowy) AS laczny_stan_magazynowy FROM produkty;
 
 zad 41
-SELECT miasto, COUNT() AS liczba_klientow
-FROM klienci
-GROUP BY miasto
-HAVING COUNT() >= 20
-ORDER BY liczba_klientow DESC;
+SELECT miasto, COUNT() AS liczba_klientow FROM klienci GROUP BY miasto HAVING COUNT() >= 20 ORDER BY liczba_klientow DESC;
 
 zad 42
-SELECT z.status,
-COUNT(DISTINCT z.id_zamowienia) AS liczba_zamowien,
-ROUND(SUM(pz.ilosc * pz.cena_jednostkowa *
-(1 - pz.rabat_proc / 100)), 2) AS wartosc_pozycji
-FROM zamowienia z
-JOIN pozycje_zamowien pz ON pz.id_zamowienia = z.id_zamowienia
+SELECT z.status, COUNT(DISTINCT z.id_zamowienia) AS liczba_zamowien, ROUND(SUM(pz.ilosc * pz.cena_jednostkowa * (1 - pz.rabat_proc / 100)), 2) AS wartosc_pozycji FROM zamowienia JOIN pozycje_zamowien pz ON pz.id_zamowienia = z.id_zamowienia
 GROUP BY z.status;
 
 zad 43
-SELECT COUNT(DISTINCT id_klienta) AS liczba_klientow
-FROM zamowienia
-WHERE data_zamowienia >= '2025-01-01'
-AND data_zamowienia < '2026-01-01';
+SELECT COUNT(DISTINCT id_klienta) AS liczba_klientow FROM zamowienia WHERE data_zamowienia >= '2025-01-01' AND data_zamowienia < '2026-01-01';
 
 zad 44
-SELECT d.id_dostawcy,
-GROUP_CONCAT(DISTINCT p.marka ORDER BY p.marka SEPARATOR ', ') AS marki,
-COUNT(p.id_produktu) AS liczba_produktow
-FROM dostawcy d
-LEFT JOIN produkty p ON p.id_dostawcy = d.id_dostawcy
-GROUP BY d.id_dostawcy;
+SELECT d.id_dostawcy, GROUP_CONCAT(DISTINCT p.marka ORDER BY p.marka SEPARATOR ', ') AS marki, COUNT(p.id_produktu) AS liczba_produktow FROM dostawcy d LEFT JOIN produkty p ON p.id_dostawcy = d.id_dostawcy GROUP BY d.id_dostawcy;
 
 zad 45
-SELECT id_klienta, COUNT() AS liczba_zamowien
-FROM zamowienia
-GROUP BY id_klienta
-HAVING COUNT() >= 25
-ORDER BY liczba_zamowien DESC;
+SELECT id_klienta, COUNT() AS liczba_zamowien FROM zamowienia GROUP BY id_klienta HAVING COUNT() >= 25 ORDER BY liczba_zamowien DESC;
 
 zad 46
 
 zad 47
-SELECT COUNT() AS wszystkie_zamowienia,
-COUNT(id_pracownika) AS zamowienia_z_pracownikiem,
-COUNT() - COUNT(id_pracownika) AS zamowienia_online
-FROM zamowienia;
 
 zad 48
-SELECT YEAR(data_zamowienia) AS rok,
-status,
-COUNT(*) AS liczba
-FROM zamowienia
-GROUP BY YEAR(data_zamowienia), status WITH ROLLUP;
+SELECT YEAR(data_zamowienia) AS rok, status, COUNT(*) AS liczba FROM zamowienia GROUP BY YEAR(data_zamowienia), status WITH ROLLUP;
 
 zad 49
-SELECT metoda_platnosci,
-COUNT(*) AS liczba_zamowien,
-ROUND(AVG(koszt_dostawy), 2) AS sredni_koszt_dostawy,
-MAX(koszt_dostawy) AS maksymalny_koszt_dostawy
-FROM zamowienia
-GROUP BY metoda_platnosci
-ORDER BY liczba_zamowien DESC;
+SELECT metoda_platnosci, COUNT(*) AS liczba_zamowien, ROUND(AVG(koszt_dostawy), 2) AS sredni_koszt_dostawy, MAX(koszt_dostawy) AS maksymalny_koszt_dostawy FROM zamowienia GROUP BY metoda_platnosci ORDER BY liczba_zamowien DESC;
 
 zad 50
-SELECT stanowisko,
-COUNT() AS liczba_pracownikow,
-ROUND(AVG(pensja), 2) AS srednia_pensja,
-MIN(pensja) AS minimalna_pensja,
-MAX(pensja) AS maksymalna_pensja
-FROM pracownicy
-GROUP BY stanowisko
-HAVING COUNT() > 1;
 
 zad 51
-SELECT id_produktu, SUM(ilosc) AS sprzedane_sztuki
-FROM pozycje_zamowien
-GROUP BY id_produktu
-ORDER BY sprzedane_sztuki DESC
-LIMIT 10;
+SELECT id_produktu, SUM(ilosc) AS sprzedane_sztuki FROM pozycje_zamowien GROUP BY id_produktu ORDER BY sprzedane_sztuki DESC LIMIT 10;
 
 zad 52
 
 zad 53
-SELECT k.id_klienta, k.imie, k.nazwisko, k.data_rejestracji
-FROM klienci k
-LEFT JOIN zamowienia z ON z.id_klienta = k.id_klienta
-WHERE z.id_zamowienia IS NULL;
+SELECT k.id_klienta, k.imie, k.nazwisko, k.data_rejestracji FROM klienci k LEFT JOIN zamowienia z ON z.id_klienta = k.id_klienta WHERE z.id_zamowienia IS NULL;
 
 zad 54
-SELECT p.kod_produktu, p.nazwa, p.data_dodania
-FROM produkty p
-LEFT JOIN pozycje_zamowien pz ON pz.id_produktu = p.id_produktu
-WHERE pz.id_produktu IS NULL;
+SELECT p.kod_produktu, p.nazwa, p.data_dodania FROM produkty pLEFT JOIN pozycje_zamowien pz ON pz.id_produktu = p.id_produktu WHERE pz.id_produktu IS NULL;
 
 zad 55
-SELECT p.id_pracownika, p.imie, p.nazwisko,
-COALESCE(CONCAT(pr.imie, ' ', pr.nazwisko), 'brak') AS przelozony
-FROM pracownicy p
-LEFT JOIN pracownicy pr ON pr.id_pracownika = p.id_przelozonego;
 
 zad 56
-SELECT pod.nazwa AS podkategoria,
-nadrz.nazwa AS kategoria_nadrzedna
-FROM kategorie pod
-JOIN kategorie nadrz ON nadrz.id_kategorii = pod.id_kategorii_nadrzednej
-ORDER BY nadrz.nazwa, pod.nazwa;
+SELECT pod.nazwa AS podkategoria, nadrz.nazwa AS kategoria_nadrzedna FROM kategorie podINNER JOIN kategorie nadrz ON nadrz.id_kategorii = pod.id_kategorii_nadrzednej ORDER BY nadrz.nazwa, pod.nazwa;
 
 zad 57
 
@@ -323,7 +166,4 @@ zad 59
 
 
 zad 60
-SELECT p.imie, p.nazwisko, p.stanowisko
-FROM pracownicy p
-LEFT JOIN zamowienia z ON z.id_pracownika = p.id_pracownika
-WHERE z.id_zamowienia IS NULL;
+SELECT p.imie, p.nazwisko, p.stanowisko FROM pracownicy p LEFT JOIN zamowienia z ON z.id_pracownika = p.id_pracownika WHERE z.id_zamowienia IS NULL;
