@@ -117,13 +117,7 @@ FROM pozycje_zamowien
 WHERE id_zamowienia = 100;
 
 zad 22
-SELECT pz.id_pozycji, p.nazwa,
-pz.cena_jednostkowa, p.cena_netto,
-ABS(pz.cena_jednostkowa - p.cena_netto) AS roznica
-FROM pozycje_zamowien pz
-JOIN produkty p ON p.id_produktu = pz.id_produktu
-ORDER BY roznica DESC
-LIMIT 10;
+
 
 zad 23
 SELECT nazwa,
@@ -147,14 +141,6 @@ FROM produkty
 WHERE id_kategorii = 15;
 
 zad 26
-SELECT id_pozycji, id_zamowienia, ilosc,
-cena_jednostkowa, rabat_proc,
-ROUND(ilosc * cena_jednostkowa * rabat_proc / 100, 2) AS kwota_rabatu
-FROM pozycje_zamowien
-WHERE id_zamowienia BETWEEN 1 AND 200
-AND rabat_proc > 0
-ORDER BY kwota_rabatu DESC
-LIMIT 15;
 
 zad 27
 SELECT YEAR(data_zamowienia) AS rok,
@@ -178,23 +164,8 @@ WHERE data_wysylki IS NOT NULL
 GROUP BY metoda_platnosci;
 
 zad 30
-SELECT id_zamowienia,
-DATE_FORMAT(data_zamowienia, '%d.%m.%Y %H:%i') AS data_sformatowana,
-status
-FROM zamowienia
-WHERE data_zamowienia >= '2026-11-01'
-AND data_zamowienia < '2026-12-01'
-ORDER BY data_zamowienia;
 
 zad 31
-SELECT
-ELT(WEEKDAY(data_zamowienia) + 1,
-'Poniedziałek', 'Wtorek', 'Środa', 'Czwartek',
-'Piątek', 'Sobota', 'Niedziela') AS dzien_tygodnia,
-COUNT(*) AS liczba_zamowien
-FROM zamowienia
-GROUP BY WEEKDAY(data_zamowienia)
-ORDER BY WEEKDAY(data_zamowienia);
 
 zad 32
 SELECT COUNT(*) AS liczba_zamowien
@@ -203,19 +174,7 @@ WHERE WEEKDAY(data_zamowienia) IN (5, 6)
 AND TIME(data_zamowienia) > '20:00:00';
 
 zad 33
-SELECT id_zamowienia, data_dostarczenia,
-DATE_ADD(data_dostarczenia, INTERVAL 14 DAY) AS termin_zwrotu
-FROM zamowienia
-WHERE data_dostarczenia >= '2026-10-01'
-AND data_dostarczenia < '2026-11-01';
-
 zad 34
-SELECT YEAR(data_zamowienia) AS rok,
-QUARTER(data_zamowienia) AS kwartal,
-COUNT(*) AS liczba_zamowien
-FROM zamowienia
-GROUP BY YEAR(data_zamowienia), QUARTER(data_zamowienia)
-ORDER BY rok, kwartal;
 
 zad 35
 SELECT id_klienta, imie, nazwisko, data_rejestracji
@@ -231,11 +190,7 @@ AND data_zamowienia < '2026-11-22 12:00:00'
 ORDER BY godziny_oczekiwania DESC;
 
 zad 37
-SELECT id_pracownika, imie, nazwisko,
-TIMESTAMPDIFF(YEAR, data_zatrudnienia, '2026-11-23') AS lata,
-MOD(TIMESTAMPDIFF(MONTH, data_zatrudnienia, '2026-11-23'), 12) AS dodatkowe_miesiace
-FROM pracownicy
-ORDER BY TIMESTAMPDIFF(MONTH, data_zatrudnienia, '2026-11-23') DESC;
+
 
 zad 38
 SELECT imie, nazwisko,
