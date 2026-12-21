@@ -61,18 +61,8 @@ SELECT nazwa, CEIL(cena_netto * 1.23) AS cena_brutto_ceil, FLOOR(cena_netto * 1.
 zad 21
 SELECT id_pozycji, id_zamowienia, ilosc, cena_jednostkowa, rabat_proc, ROUND(ilosc * cena_jednostkowa * (1 - rabat_proc / 100), 2) AS wartosc_po_rabacie FROM pozycje_zamowien WHERE id_zamowienia = 100;
 
-zad 22
-
-
 zad 23
 SELECT nazwa, ROUND(cena_netto * 1.23 / 12, 2) AS rata_miesieczna FROM produkty WHERE cena_netto > 1000 ORDER BY rata_miesieczna DESC;
-
-zad 24
-
-
-zad 25
-
-zad 26
 
 zad 27
 SELECT YEAR(data_zamowienia) AS rok, COUNT(*) AS liczba_zamowien FROM zamowienia GROUP BY YEAR(data_zamowienia) ORDER BY rok;
@@ -83,15 +73,8 @@ SELECT imie, nazwisko, data_urodzenia, TIMESTAMPDIFF(YEAR, data_urodzenia, '2026
 zad 29
 SELECT metoda_platnosci, ROUND(AVG(DATEDIFF(data_wysylki, data_zamowienia)), 2) AS sredni_czas_wysylki FROM zamowienia WHERE data_wysylki IS NOT NULL GROUP BY metoda_platnosci;
 
-zad 30
-
-zad 31
-
 zad 32
 SELECT COUNT(*) AS liczba_zamowien FROM zamowienia WHERE WEEKDAY(data_zamowienia) IN (5, 6) AND TIME(data_zamowienia) > '20:00:00';
-
-zad 33
-zad 34
 
 zad 35
 SELECT id_klienta, imie, nazwisko, data_rejestracji FROM klienci WHERE DAY(data_rejestracji) = DAY(LAST_DAY(data_rejestracji));
@@ -99,9 +82,6 @@ SELECT id_klienta, imie, nazwisko, data_rejestracji FROM klienci WHERE DAY(data_
 zad 36
 SELECT id_zamowienia, status, data_zamowienia, TIMESTAMPDIFF(HOUR, data_zamowienia, '2026-11-23 12:00:00') AS godziny_oczekiwania FROM zamowienia WHERE status IN ('nowe', 'oplacone') AND data_zamowienia < '2026-11-22 12:00:00'
 ORDER BY godziny_oczekiwania DESC;
-
-zad 37
-
 
 zad 38
 SELECT imie, nazwisko, DAY(data_urodzenia) AS dzien_urodzin, YEAR(data_urodzenia) AS rok_urodzenia FROM klienci WHERE MONTH(data_urodzenia) = 11 ORDER BY dzien_urodzin;
@@ -128,22 +108,14 @@ SELECT d.id_dostawcy, GROUP_CONCAT(DISTINCT p.marka ORDER BY p.marka SEPARATOR '
 zad 45
 SELECT id_klienta, COUNT() AS liczba_zamowien FROM zamowienia GROUP BY id_klienta HAVING COUNT() >= 25 ORDER BY liczba_zamowien DESC;
 
-zad 46
-
-zad 47
-
 zad 48
 SELECT YEAR(data_zamowienia) AS rok, status, COUNT(*) AS liczba FROM zamowienia GROUP BY YEAR(data_zamowienia), status WITH ROLLUP;
 
 zad 49
 SELECT metoda_platnosci, COUNT(*) AS liczba_zamowien, ROUND(AVG(koszt_dostawy), 2) AS sredni_koszt_dostawy, MAX(koszt_dostawy) AS maksymalny_koszt_dostawy FROM zamowienia GROUP BY metoda_platnosci ORDER BY liczba_zamowien DESC;
 
-zad 50
-
 zad 51
 SELECT id_produktu, SUM(ilosc) AS sprzedane_sztuki FROM pozycje_zamowien GROUP BY id_produktu ORDER BY sprzedane_sztuki DESC LIMIT 10;
-
-zad 52
 
 zad 53
 SELECT k.id_klienta, k.imie, k.nazwisko, k.data_rejestracji FROM klienci k LEFT JOIN zamowienia z ON z.id_klienta = k.id_klienta WHERE z.id_zamowienia IS NULL;
@@ -151,19 +123,8 @@ SELECT k.id_klienta, k.imie, k.nazwisko, k.data_rejestracji FROM klienci k LEFT 
 zad 54
 SELECT p.kod_produktu, p.nazwa, p.data_dodania FROM produkty pLEFT JOIN pozycje_zamowien pz ON pz.id_produktu = p.id_produktu WHERE pz.id_produktu IS NULL;
 
-zad 55
-
 zad 56
 SELECT pod.nazwa AS podkategoria, nadrz.nazwa AS kategoria_nadrzedna FROM kategorie podINNER JOIN kategorie nadrz ON nadrz.id_kategorii = pod.id_kategorii_nadrzednej ORDER BY nadrz.nazwa, pod.nazwa;
-
-zad 57
-
-
-zad 58
-
-
-zad 59
-
 
 zad 60
 SELECT p.imie, p.nazwisko, p.stanowisko FROM pracownicy p LEFT JOIN zamowienia z ON z.id_pracownika = p.id_pracownika WHERE z.id_zamowienia IS NULL;
